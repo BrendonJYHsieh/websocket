@@ -1,0 +1,109 @@
+Starting OKX WebSocket Client (uSockets)...
+Collecting 1000 messages for latency analysis...
+[DEBUG] ===== Starting run() =====
+[DEBUG] Creating event loop...
+[DEBUG] Event loop created: 0x5d3be116c030
+[DEBUG] Creating SSL socket context...
+[DEBUG] SSL context options configured (all nullptr for client)
+[DEBUG] SSL socket context created: 0x5d3be11f4960
+[DEBUG] Got native context handle, disabling SSL verification...
+[DEBUG] Registering callbacks...
+  - on_open registered
+  - on_data registered
+  - on_writable registered
+  - on_close registered
+  - on_timeout registered
+  - on_end registered
+  - on_connect_error registered
+[DEBUG] Initiating connection to ws.okx.com:443...
+  - SSL flag: 1
+  - Context: 0x5d3be11f4960
+  - Host: ws.okx.com
+  - Port: 443
+  - Extension size: 24 bytes
+[DEBUG] Connection initiated, socket created: 0x5d3be11f4cb0
+[DEBUG] Setting client pointer in socket extension...
+  - Extension pointer: 0x5d3be11f4cf0
+  - This pointer: 0x7ffdad8e2c30
+  - Client pointer set in extension
+[DEBUG] Verified: Client pointer correctly set in extension
+[DEBUG] Socket established status: 0
+[INFO] Socket created, waiting for connection events...
+[DEBUG] Starting event loop...
+[DEBUG] on_socket_open called
+  - is_client: 1
+  - Extension pointer: 0x5d3be11f4cf0
+  - Client pointer: 0x7ffdad8e2c30
+[DEBUG] Client state:
+  - connected: 0
+  - upgrade_sent: 0
+[DEBUG] Socket established: 1
+[DEBUG] SSL handshake complete, sending upgrade request...
+[DEBUG] Upgrade request length: 193 bytes
+[DEBUG] us_socket_write returned: 0 of 193
+[INFO] Write backpressured (returned 0), buffering entire request
+[DEBUG] on_socket_writable called
+[DEBUG] Writing backpressure: 193 bytes
+[DEBUG] Backpressure write result: 193 of 193
+[SUCCESS] Upgrade request completed via writable callback!
+[DEBUG] Processing handshake response...
+  - recv_buffer size after: 529
+  - First 200 bytes (hex): 48 54 54 50 2f 31 2e 31 20 31 30 31 20 53 77 69 74 63 68 69 6e 67 20 50 72 6f 74 6f 63 6f 6c 73 0d 0a 44 61 74 65 3a 20 53 61 74 2c 20 32 32 20 4e 6f 76 20 32 30 32 35 20 30 34 3a 31 30 3a 34 33 20 47 4d 54 0d 0a 43 6f 6e 6e 65 63 74 69 6f 6e 3a 20 75 70 67 72 61 64 65 0d 0a 75 70 67 72 61 64 65 3a 20 77 65 62 73 6f 63 6b 65 74 0d 0a 73 65 63 2d 77 65 62 73 6f 63 6b 65 74 2d 61 63 63 65 70 74 3a 20 73 33 70 50 4c 4d 42 69 54 78 61 51 39 6b 59 47 7a 7a 68 5a 52 62 4b 2b 78 4f 6f 3d 0d 0a 63 66 2d 63 61 63 68 65 2d 73 74 61 74 75 73 3a 20 44 59 4e 41 4d 49 43 0d 0a 53 65 74 2d 43 6f 6f 6b 69 65 
+  - First 200 bytes (text): HTTP/1.1 101 Switching Protocols
+Date: Sat, 22 Nov 2025 04:10:43 GMT
+Connection: upgrade
+upgrade: websocket
+sec-websocket-accept: s3pPLMBiTxaQ9kYGzzhZRbK+xOo=
+cf-cache-status: DYNAMIC
+Set-Cookie
+  - Contains '101 Switching Protocols': 1
+  - Contains 'Upgrade'/'upgrade': 1
+  - Contains end of headers: 1
+[SUCCESS] WebSocket handshake response detected!
+[INFO] WebSocket handshake complete
+[INFO] Connected to OKX WebSocket
+[DEBUG] Creating subscription message: {"args":[{"channel":"books","instId":"BTC-USDT"}],"op":"subscribe"}
+[DEBUG] WebSocket frame created, size: 73 bytes
+[DEBUG] Subscription write result: 73 of 73
+[SUCCESS] Subscribed to BTC-USDT books
+[uSockets] Processed 100 messages, Current latency: 20ms
+[uSockets] Processed 200 messages, Current latency: 19ms
+[uSockets] Processed 300 messages, Current latency: 19ms
+[uSockets] Processed 400 messages, Current latency: 23ms
+[uSockets] Processed 500 messages, Current latency: 19ms
+[uSockets] Processed 600 messages, Current latency: 20ms
+[uSockets] Processed 700 messages, Current latency: 19ms
+[uSockets] Processed 800 messages, Current latency: 20ms
+[uSockets] Processed 900 messages, Current latency: 19ms
+[uSockets] Processed 1000 messages, Current latency: 19ms
+
+========================================
+       uSockets Performance
+========================================
+Total messages: 1000
+Average latency: 19.4 ms
+Min latency: 18 ms
+Max latency: 50 ms
+Median latency: 19 ms
+P95 latency: 21 ms
+P99 latency: 23 ms
+========================================
+
+[DEBUG] ===== on_socket_close called =====
+  - Close code: 0 (0=normal, <0=error)
+  - Socket pointer: 0x5d3be11f4cb0
+  - Reason: nullptr
+  - Socket still established: 1
+  - Extension pointer: 0x5d3be11f4cf0
+  - Client pointer: 0x7ffdad8e2c30
+  - Client state at close:
+    * connected: 1
+    * upgrade_sent: 1
+    * recv_buffer size: 619
+    * message_count: 1000
+[INFO] Connection closed after handshake
+  - Waking up event loop
+[DEBUG] ===== on_socket_close returning =====
+[DEBUG] Event loop exited
+[DEBUG] Cleaning up...
+[DEBUG] Cleanup complete

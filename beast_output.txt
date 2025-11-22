@@ -1,0 +1,28 @@
+Starting OKX WebSocket Client (Boost.Beast)...
+Collecting 1000 messages for latency analysis...
+[Boost.Beast] Connected to OKX WebSocket
+[Boost.Beast] Subscribed to BTC-USDT books
+[Boost.Beast] Processed 100 messages, Current latency: 20ms
+[Boost.Beast] Processed 200 messages, Current latency: 19ms
+[Boost.Beast] Processed 300 messages, Current latency: 18ms
+[Boost.Beast] Processed 400 messages, Current latency: 22ms
+[Boost.Beast] Processed 500 messages, Current latency: 18ms
+[Boost.Beast] Processed 600 messages, Current latency: 18ms
+[Boost.Beast] Processed 700 messages, Current latency: 18ms
+[Boost.Beast] Processed 800 messages, Current latency: 18ms
+[Boost.Beast] Processed 900 messages, Current latency: 19ms
+[Boost.Beast] Processed 1000 messages, Current latency: 18ms
+
+========================================
+       Boost.Beast Performance
+========================================
+Total messages: 1000
+Average latency: 18.743 ms
+Min latency: 18 ms
+Max latency: 53 ms
+Median latency: 18 ms
+P95 latency: 21 ms
+P99 latency: 22 ms
+========================================
+
+[Boost.Beast] Connection closed
