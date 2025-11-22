@@ -27,8 +27,12 @@ target_link_libraries(uweb_client
 )
 
 # Boost.Beast client
-add_executable(beast_client beast_okx_client.cpp)
-target_include_directories(beast_client PRIVATE ${Boost_INCLUDE_DIRS} ${OPENSSL_INCLUDE_DIR})
+add_executable(beast_client beast_okx_client.cpp libs/simdjson/simdjson.cpp)
+target_include_directories(beast_client PRIVATE 
+    ${Boost_INCLUDE_DIRS} 
+    ${OPENSSL_INCLUDE_DIR}
+    ${CMAKE_CURRENT_SOURCE_DIR}/libs/simdjson
+)
 target_link_libraries(beast_client 
     PRIVATE 
     Boost::system
