@@ -11,7 +11,11 @@ find_package(Threads REQUIRED)
 
 # uWebSockets client
 add_executable(uweb_client uweb_okx_client.cpp)
-target_include_directories(uweb_client PRIVATE ${OPENSSL_INCLUDE_DIR})
+target_include_directories(uweb_client PRIVATE 
+    ${OPENSSL_INCLUDE_DIR}
+    /usr/local/include
+    /home/ch3884/Arbitrage-Bot/FastSockets
+)
 target_link_libraries(uweb_client 
     PRIVATE 
     ${OPENSSL_LIBRARIES}

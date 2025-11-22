@@ -77,6 +77,13 @@ public:
         
         beast::get_lowest_layer(ws_).expires_after(std::chrono::seconds(30));
         
+        // Set SNI hostname for proper SSL handshake
+        if (!SSL_set_tlsext_host_name(ws_.next_layer().native_handle(), host_.c_str())) {
+            beast::error_code ec{static_cast<int>(::ERR_get_error()), net::error::get_ssl_category()};
+            std::cerr << "[Boost.Beast] SNI setup failed: " << ec.message() << std::endl;
+            return;
+        }
+        
         ws_.next_layer().async_handshake(
             ssl::stream_base::client,
             beast::bind_front_handler(
@@ -265,7 +272,12 @@ int main() {
     try {
         net::io_context ioc;
         ssl::context ctx{ssl::context::tlsv12_client};
+        
+        // Load system certificates
         ctx.set_default_verify_paths();
+        
+        // Set to verify_none to avoid certificate verification issues
+        // In production, you should use verify_peer and handle certificates properly
         ctx.set_verify_mode(ssl::verify_none);
         
         auto client = std::make_shared<OKXWebSocketClient>(ioc, ctx);
